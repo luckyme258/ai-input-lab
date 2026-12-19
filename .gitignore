@@ -6,3 +6,14 @@ zig/zig-out-android/
 # 词频实验（三源融合）：整目录不入库。原始语料约 178 MB，实验结论是负收益，
 # 留着只会让 clone 变重；脚本与数字见 docs 里的记录。
 /eval/freq/
+
+# 个人语料：只进派生计数（prior.bin）与 manifest，原文一律不入库。
+# 硬规矩：任何来源（本地文件、微博导出、聊天导出）都走这条。
+/eval/corpus-mine/
+/eval/corpus-work/
+/eval/*.jsonl
+/eval/*.raw.txt
+
+# 派生模型产物：可重建，不入库（发布时才随 release 上传）
+/eval/prior*.bin
+/eval/personal*.bin

@@ -1,0 +1,42 @@
+name: lab
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
+      - name: zig build
+        working-directory: zig
+        run: zig build
+      - name: zig build test
+        working-directory: zig
+        run: zig build test
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
+      - name: cross compile arm64-v8a
+        working-directory: zig
+        run: zig build -Dtarget=aarch64-linux-android -Drelease=true --prefix zig-out-android
+      - name: sha256
+        working-directory: zig
+        run: sha256sum zig-out-android/lib/libaiime.so | tee libaiime.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: libaiime-arm64-v8a
+          path: |
+            zig/zig-out-android/lib/libaiime.so
+            zig/libaiime.sha256
