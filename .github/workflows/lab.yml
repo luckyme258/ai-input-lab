@@ -8,7 +8,8 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # build.zig 默认目标写死 x86_64-windows，测试要跑在本机平台，所以用 windows runner
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: mlugg/setup-zig@v2
